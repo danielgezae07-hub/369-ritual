@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>369 Ritual — የ21 ቀን የሕይወት ለውጥ ፕሮግራም</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #0b1220;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-2: #10b981;
+      --border: rgba(148, 163, 184, 0.2);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Ethiopic", sans-serif;
+      background: linear-gradient(180deg, var(--bg), #020617);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.5rem;
+      color: var(--accent);
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 1.1rem;
+    }
+    .day-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-top: 10px;
+    }
+    button {
+      background: var(--accent);
+      color: #0f172a;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button.secondary {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .habit-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .habit-item:last-child { border-bottom: none; }
+    .habit-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent-2);
+      cursor: pointer;
+    }
+    .tag {
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: var(--card-2);
+      padding: 4px 8px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+    textarea {
+      width: 100%;
+      min-height: 110px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      padding: 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      resize: vertical;
+    }
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background: var(--card-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent-2);
+      transition: width 0.25s ease;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>369 Ritual — የ21 ቀን የሕይወት ለውጥ ፕሮግራም</h1>
+      <p class="subtitle" id="dateInfo">መነሻ፡ ታኅሣሥ 2፣ 2019 (December 11, 2026) — ቀን 1</p>
+      <div class="day-controls">
+        <button class="secondary" id="prevDay">◀ የቀደመ ቀን</button>
+        <strong id="currentDayLabel">ቀን 1 / 21</strong>
+        <button class="secondary" id="nextDay">ቀጣይ ቀን ▶</button>
+        <button class="secondary" id="resetDayBtn" type="button">የዛሬን አጽዳ</button>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <p class="subtitle" id="progressText" style="margin-top: 6px;">የዛሬ ሂደት፡ 0%</p>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <h2>369 የጽሑፍ ልምምድ</h2>
+        <p class="subtitle">ግልጽ ዓላማዎን በትኩረት ይጻፉ፦</p>
+        <div class="habit-item">
+          <div class="habit-left">
+            <input type="checkbox" class="task-check" data-key="m3" />
+            <span>ጠዋት (3 ጊዜ)</span>
+          </div>
+          <span class="tag">3x</span>
+        </div>
+        <div class="habit-item">
+          <div class="habit-left">
+            <input type="checkbox" class="task-check" data-key="a6" />
+            <span>ቀን (6 ጊዜ)</span>
+          </div>
+          <span class="tag">6x</span>
+        </div>
+        <div class="habit-item">
+          <div class="habit-left">
+            <input type="checkbox" class="task-check" data-key="e9" />
+            <span>ማታ (9 ጊዜ)</span>
+          </div>
+          <span class="tag">9x</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>ዕለታዊ ልምምዶች</h2>
+        <div class="habit-item">
+          <div class="habit-left">
+            <input type="checkbox" class="task-check" data-key="pray" />
+            <span>ጸሎትና ማሰላሰል</span>
+          </div>
+          <span class="tag">ጠዋት / 10 ደቂቃ</span>
+        </div>
+        <div class="habit-item">
+          <div class="habit-left">
+            <input type="checkbox" class="task-check" data-key="read" />
+            <span>መጽሐፍ ቅዱስ / ማንበብ</span>
+          </div>
+          <span class="tag">ጠዋት / 10 ደቂቃ</span>
+        </div>
+        <div class="habit-item">
+          <div class="habit-left">
+            <input type="checkbox" class="task-check" data-key="move" />
+            <span>አካላዊ እንቅስቃሴ</span>
+          </div>
+          <span class="tag">ምሽት / 30–40 ደቂቃ</span>
+        </div>
+        <div class="habit-item">
+          <div class="habit-left">
+            <input type="checkbox" class="task-check" data-key="learn" />
+            <span>ማንበብ / አዲስ ክህሎት</span>
+          </div>
+          <span class="tag">ምሽት / 20 ደቂቃ</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>የቀኑ ማስታወሻና አመስጋኝነት (369 &amp; ምስጋና)</h2>
+      <textarea id="journalInput" placeholder="የዛሬ 369 ዓላማዎን፣ የተሰማዎትን ስሜት ወይም የምስጋና ነጥቦችን እዚህ ይጻፉ..."></textarea>
+      <div class="day-controls">
+        <button id="saveBtn" type="button">ማስታወሻ አስቀምጥ</button>
+        <span class="subtitle" id="saveStatus"></span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const startDate = new Date(2026, 11, 11); // December 11, 2026
+    let currentDay = 1;
+
+    const currentDayLabel = document.getElementById("currentDayLabel");
+    const dateInfo = document.getElementById("dateInfo");
+    const journalInput = document.getElementById("journalInput");
+    const saveStatus = document.getElementById("saveStatus");
+    const progressFill = document.getElementById("progressFill");
+    const progressText = document.getElementById("progressText");
+    const checks = Array.from(document.querySelectorAll(".task-check"));
+
+    function storageKey(day) {
+      return `ritual369_day_${day}`;
+    }
+
+    function formatGregorianDate(day) {
+      const d = new Date(startDate);
+      d.setDate(startDate.getDate() + (day - 1));
+      return d.toLocaleDateString("en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+    }
+
+    function updateProgress() {
+      const checkedCount = checks.filter(c => c.checked).length;
+      const pct = Math.round((checkedCount / checks.length) * 100);
+      progressFill.style.width = `${pct}%`;
+      progressText.textContent = `የዛሬ ሂደት፡ ${pct}% (${checkedCount}/${checks.length})`;
+    }
+
+    function loadDay(day) {
+      currentDay = Math.min(21, Math.max(1, day));
+      currentDayLabel.textContent = `ቀን ${currentDay} / 21`;
+      dateInfo.textContent = `መነሻ፡ ታኅሣሥ 2፣ 2019 (December 11, 2026) — ${formatGregorianDate(currentDay)} — ቀን ${currentDay}`;
+
+      const raw = localStorage.getItem(storageKey(currentDay));
+      const data = raw ? JSON.parse(raw) : { tasks: {}, journal: "" };
+
+      checks.forEach(c => {
+        c.checked = Boolean(data.tasks && data.tasks[c.dataset.key]);
+      });
+      journalInput.value = data.journal || "";
+      saveStatus.textContent = "";
+      updateProgress();
+    }
+
+    function saveDay() {
+      const tasks = {};
+      checks.forEach(c => {
+        tasks[c.dataset.key] = c.checked;
+      });
+      const payload = {
+        tasks,
+        journal: journalInput.value
+      };
+      localStorage.setItem(storageKey(currentDay), JSON.stringify(payload));
+      saveStatus.textContent = "ተቀምጧል ✓";
+      updateProgress();
+    }
+
+    function resetCurrentDay() {
+      localStorage.removeItem(storageKey(currentDay));
+      loadDay(currentDay);
+      saveStatus.textContent = "የዛሬ ቀን ጸድቷል";
+    }
+
+    checks.forEach(c => c.addEventListener("change", saveDay));
+    document.getElementById("saveBtn").addEventListener("click", saveDay);
+    document.getElementById("resetDayBtn").addEventListener("click", resetCurrentDay);
+    document.getElementById("prevDay").addEventListener("click", () => loadDay(currentDay - 1));
+    document.getElementById("nextDay").addEventListener("click", () => loadDay(currentDay + 1));
+
+    loadDay(1);
+  </script>
+</body>
+</html>
